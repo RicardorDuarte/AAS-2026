@@ -1,0 +1,171 @@
+{
+  "seed": 42,
+  "particoes": {
+    "treino": {
+      "legitimos": 91323,
+      "phishing": 37495,
+      "dominios": 119156
+    },
+    "validacao": {
+      "legitimos": 19589,
+      "phishing": 7727,
+      "dominios": 25593
+    },
+    "teste": {
+      "legitimos": 19642,
+      "phishing": 7479,
+      "dominios": 25599
+    },
+    "robustez": {
+      "legitimos": 3884,
+      "phishing": 20684,
+      "dominios": 5161
+    },
+    "excluido": {
+      "legitimos": 412,
+      "phishing": 27135,
+      "dominios": 1476
+    }
+  },
+  "validacao": {
+    "Maioria": {
+      "tn": 19589,
+      "fp": 0,
+      "fn": 7727,
+      "tp": 0,
+      "precisao": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "ap": 0.2828745057841558,
+      "fpr": 0.0
+    },
+    "Logística": {
+      "tn": 19442,
+      "fp": 147,
+      "fn": 371,
+      "tp": 7356,
+      "precisao": 0.9804078368652539,
+      "recall": 0.9519865407014365,
+      "f1": 0.9659881812212738,
+      "ap": 0.98453405504456,
+      "fpr": 0.007504211547296953
+    },
+    "Árvore": {
+      "tn": 19275,
+      "fp": 314,
+      "fn": 3348,
+      "tp": 4379,
+      "precisao": 0.9330918389090134,
+      "recall": 0.5667141193218584,
+      "f1": 0.7051529790660226,
+      "ap": 0.7244683211521161,
+      "fpr": 0.01602940425749145
+    }
+  },
+  "escolhido": "Logística",
+  "limiares": {
+    "Maioria": 0.5,
+    "Logística": 0.3757183951995173,
+    "Árvore": 0.3625866050808314
+  },
+  "teste": {
+    "Maioria": {
+      "tn": 19642,
+      "fp": 0,
+      "fn": 7479,
+      "tp": 0,
+      "precisao": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "ap": 0.27576416798790604,
+      "fpr": 0.0
+    },
+    "Logística": {
+      "tn": 19489,
+      "fp": 153,
+      "fn": 335,
+      "tp": 7144,
+      "precisao": 0.9790324791010004,
+      "recall": 0.9552079154967241,
+      "f1": 0.9669734704926909,
+      "ap": 0.9823745261525009,
+      "fpr": 0.007789430811526321
+    },
+    "Árvore": {
+      "tn": 19290,
+      "fp": 352,
+      "fn": 3402,
+      "tp": 4077,
+      "precisao": 0.9205238202754572,
+      "recall": 0.5451263537906137,
+      "f1": 0.6847497480685254,
+      "ap": 0.7048397651617683,
+      "fpr": 0.017920781997759903
+    }
+  },
+  "experiencias": {
+    "subdominios": {
+      "tn": 3884,
+      "fp": 0,
+      "fn": 19260,
+      "tp": 1424,
+      "precisao": 1.0,
+      "recall": 0.06884548443241152,
+      "f1": 0.12882214582956397,
+      "ap": 0.9617798801459296,
+      "fpr": 0.0
+    },
+    "https_raiz": {
+      "tn": 19489,
+      "fp": 153,
+      "fn": 174,
+      "tp": 431,
+      "precisao": 0.738013698630137,
+      "recall": 0.7123966942148761,
+      "f1": 0.7249789739276703,
+      "ap": 0.7988518516358937,
+      "fpr": 0.007789430811526321
+    }
+  },
+  "erros": {
+    "FP": {
+      "registo_csv": 775,
+      "caracteristicas": {
+        "url_len": 25.0,
+        "host_len": 17.0,
+        "path_len": 0.0,
+        "query_len": 0.0,
+        "subdomains": 1.0,
+        "digits": 3.0,
+        "digit_ratio": 0.12,
+        "hyphens": 0.0,
+        "dots": 2.0,
+        "at_signs": 0.0,
+        "ip_host": 0.0
+      }
+    },
+    "FN": {
+      "registo_csv": 1498,
+      "caracteristicas": {
+        "url_len": 28.0,
+        "host_len": 20.0,
+        "path_len": 0.0,
+        "query_len": 0.0,
+        "subdomains": 1.0,
+        "digits": 0.0,
+        "digit_ratio": 0.0,
+        "hyphens": 0.0,
+        "dots": 2.0,
+        "at_signs": 0.0,
+        "ip_host": 0.0
+      }
+    }
+  },
+  "bytes_modelo": 1735,
+  "latencia_ms": [
+    0.11344880000069679,
+    0.1144865000005666,
+    0.11795139999958337
+  ],
+  "segundos_execucao": 4.8691116999998485
+}
