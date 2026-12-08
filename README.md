@@ -9,7 +9,7 @@ Aprendizagem Aplicada à Segurança · Universidade de Aveiro · Projeto 1, tóp
 
 ## Resumo
 
-Um aviso de phishing tem de chegar antes de a pessoa abrir a ligação. Este projeto avalia quanto se consegue inferir usando apenas os caracteres de um URL. A aplicação recebe um endereço HTTP(S) ou um CSV e classifica cada entrada localmente. A partir do PhiUSIIL preparámos 235 370 URLs únicos e extraímos onze características lexicais. Comparámos a previsão da classe maioritária, a regressão logística e uma árvore de decisão, mantendo cada domínio registável numa única partição. No teste principal, a regressão logística detetou 7 144 dos 7 479 URLs de phishing, com 153 falsos alarmes em 19 642 ligações legítimas. O F1 foi 0,967. Num teste independente com pelo menos dois subdomínios, o mesmo modelo detetou apenas 1 424 dos 20 684 casos de phishing. Encontrámos ainda uma limitação na recolha: todos os exemplos legítimos têm HTTPS e apontam para a raiz do site. Os resultados mostram que mesmo um bom teste por domínios inéditos pode sobrestimar a cobertura do filtro perante outras estruturas de URL.
+Um aviso de phishing tem de chegar antes de a pessoa abrir a ligação. Este projeto avalia quanto se consegue inferir usando apenas os caracteres de um URL. A aplicação recebe um endereço HTTP/HTTPS ou um CSV e classifica cada entrada localmente. A partir do PhiUSIIL preparámos 235 370 URLs únicos e extraímos onze características lexicais. Comparámos a previsão da classe maioritária, a regressão logística e uma árvore de decisão, mantendo cada domínio registável numa única partição. No teste principal, a regressão logística detetou 7 144 dos 7 479 URLs de phishing, com 153 falsos alarmes em 19 642 ligações legítimas. O F1 foi 0,967. Num teste independente com pelo menos dois subdomínios, o mesmo modelo detetou apenas 1 424 dos 20 684 casos de phishing. Encontrámos ainda uma limitação na recolha: todos os exemplos legítimos têm HTTPS e apontam para a raiz do site. Os resultados mostram que mesmo um bom teste por domínios inéditos pode sobrestimar a cobertura do filtro perante outras estruturas de URL.
 
 ## Problema e modelo de ameaça
 
@@ -21,13 +21,13 @@ Prasad e Chandra disponibilizaram o PhiUSIIL com informação lexical e atributo
 
 ## Dados e método
 
-O script verifica o SHA-256 do ficheiro original da versão 2. Recodifica phishing como **1** (originalmente 0) e legítimo como **0** (originalmente 1). Conserva URLs HTTP(S) com servidor identificado, remove espaços nos extremos e elimina repetições do mesmo texto. As 235 795 linhas iniciais continham 425 ocorrências repetidas, zero rótulos contraditórios e zero entradas rejeitadas pelo filtro de formato. Restaram 134 850 URLs legítimos e 100 520 de phishing. O conjunto utilizado não fornece datas individuais de recolha para uma divisão cronológica. [Dados dos autores, versão 2 · CC BY 4.0](https://data.mendeley.com/datasets/shwpxscxy2/2) · [Definição dos rótulos](https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset)
+O script verifica o SHA-256 do ficheiro original da versão 2. Recodifica phishing como 1 (originalmente 0) e legítimo como 0 (originalmente 1) para facilidade nossa. Conserva URLs HTTP(S) com servidor identificado, remove espaços nos extremos e elimina repetições do mesmo texto. As 235 795 linhas iniciais continham 425 ocorrências repetidas, zero rótulos contraditórios e zero entradas rejeitadas pelo filtro de formato. Restaram 134 850 URLs legítimos e 100 520 de phishing. O conjunto utilizado não fornece datas individuais de recolha para uma divisão cronológica. [Dados dos autores, versão 2 · CC BY 4.0](https://data.mendeley.com/datasets/shwpxscxy2/2) · [Definição dos rótulos](https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset)
 
 ### Partições e prevenção de fuga de informação
 
 Identificámos o domínio registável com a lista pública de sufixos incluída no `tldextract`, em modo offline, usando sufixos públicos da secção ICANN. Endereços IP são agrupados pelo próprio IP. Para um sufixo desconhecido, usamos as duas últimas componentes do servidor como aproximação. Reservámos todos os domínios que continham pelo menos um URL com dois ou mais subdomínios. Dentro destes grupos, só os endereços que satisfazem essa condição entram no teste de robustez. Os restantes ficam excluídos. Por exemplo, reservar um domínio devido a `a.b.exemplo.pt` também impede que `www.exemplo.pt` entre no treino.
 
-Para cada domínio restante, calculámos SHA-256 de `42:domínio` e usamos os primeiros oito bytes, módulo 100, para o atribuir a treino (0–69), validação (70–84) ou teste (85–99). O programa verifica que as quatro partições avaliadas partilham **zero domínios**. A divisão controla o domínio registável. Uma campanha pode abranger vários domínios e o conjunto não fornece identificadores de campanha.
+Para cada domínio restante, calculámos SHA-256 de `42:domínio` e usamos os primeiros oito bytes, módulo 100, para o atribuir a treino (0–69), validação (70–84) ou teste (85–99). O programa verifica que as quatro partições avaliadas partilham zero domínios. A divisão controla o domínio registável. Uma campanha pode abranger vários domínios e o conjunto não fornece identificadores de campanha.
 
 | Partição | Legítimos | Phishing | Domínios |
 |---|---:|---:|---:|
@@ -35,11 +35,11 @@ Para cada domínio restante, calculámos SHA-256 de `42:domínio` e usamos os pr
 | Validação | 19 589 | 7 727 | 25 593 |
 | Teste principal | 19 642 | 7 479 | 25 599 |
 | Robustez, dois ou mais subdomínios | 3 884 | 20 684 | 5 161 |
-| Excluídos dentro de domínios reservados | 412 | 27 135 | 1 476 já contados na reserva |
+| Excluídos dentro de domínios reservados | 412 | 27 135 | 1 476 |
 
 ### Características, modelos e seleção
 
-As onze características são os comprimentos do URL, servidor, caminho e query; o número de subdomínios; a contagem e a proporção de dígitos; as contagens de hífenes, pontos e sinais `@`; e um indicador de IP. Os comprimentos contam caracteres. A proporção de dígitos e as contagens de símbolos usam o endereço completo. A CLI e o treino importam a mesma função de extração.
+As onze características são os comprimentos dos URLs, servidores, caminhos e queries, o número de subdomínios, a contagem e a proporção de dígitos, as contagens de hífenes, pontos e sinais `@` e um indicador de IP. Os comprimentos contam caracteres. A proporção de dígitos e as contagens de símbolos usam o endereço completo. A CLI e o treino importam a mesma função de extração.
 
 1. **Maioria.** Prevê sempre a classe mais frequente do treino, legítimo.
 2. **Regressão logística.** Padroniza os atributos a partir do treino e combina os seus valores num score. Usámos regularização L2 com o valor predefinido de `C=1`.
@@ -49,33 +49,49 @@ Para cada modelo aprendido, escolhemos em validação o limiar que maximiza o F1
 
 ## Resultados
 
-**Teste principal sobre 27 121 URLs de domínios inéditos.** Precisão, recall e F1 referem-se a phishing. A última coluna usa precisão média (AP), que resume a curva precisão–recall ponderando cada ganho de recall. A referência não emite alertas e a precisão sem previsões positivas é apresentada como zero. [Tabela reproduzível](results/teste.csv)
+### Teste principal
+
+A regressão logística detetou 7 144 dos 7 479 URLs de phishing no teste por domínios. A árvore de decisão detetou 4 077. A regressão também gerou menos falsos alarmes entre os 19 642 URLs legítimos do teste (153 contra 352). Já tínhamos escolhido a regressão em validação e foi esse o modelo que usámos na aplicação.
 
 | Modelo | Precisão | Recall | F1 | AP |
 |---|---:|---:|---:|---:|
-| Maioria | 0,000 | 0,000 | 0,000 | 0,276 |
+| Classe maioritária | 0,000 | 0,000 | 0,000 | 0,276 |
 | Regressão logística | 0,979 | 0,955 | 0,967 | 0,982 |
-| Árvore | 0,921 | 0,545 | 0,685 | 0,705 |
+| Árvore de decisão | 0,921 | 0,545 | 0,685 | 0,705 |
+
+Os valores referem-se à classe phishing. A precisão média (AP) resume o desempenho ao longo de vários limiares. Como a referência classificou todos os URLs como legítimos, registámos a sua precisão como zero. [Tabela gerada pelo script](results/teste.csv)
 
 ![Matriz de confusão da regressão logística no teste principal](results/matriz.png)
 
-**Dois erros concretos.** O registo 775 de `data/urls.csv` (numeração a partir de 1, excluindo o cabeçalho) é legítimo. Tem três dígitos, um subdomínio e caminho vazio, mas recebeu um aviso. O registo 1498 é phishing e passou sem aviso. Tem um subdomínio, zero dígitos e caminho vazio. Estes exemplos mostram como endereços de classes diferentes partilham estruturas simples. A decisão resulta da combinação dos onze valores. [Características dos exemplos e contagens de erros](results/metrics.json)
+### Dois exemplos de erro
 
-**Custo.** O modelo, o escalonamento e o limiar ocupam 1 735 bytes em disco. Num AMD Ryzen 7 8845HS com Windows e Python 3.12.14, obtivemos cerca de **0,115 ms por URL**. Calculámos a média por endereço em três passagens de 1 000 URLs, com uma previsão individual por chamada e o modelo já carregado. A medição inclui a extração lexical. O treino e avaliação a partir do CSV preparado demoraram cerca de cinco segundos nesta máquina, medidos após a importação das bibliotecas. Os tempos variam com o equipamento.
+O registo 775 era um URL legítimo em HTTPS, com três dígitos e caminho vazio. O modelo marcou-o como phishing. O registo 1498 também usava HTTPS e tinha caminho vazio, mas era phishing e passou sem aviso. Os dois tinham um subdomínio. A numeração refere-se aos registos de `data/urls.csv`, a contar a partir de 1 e sem o cabeçalho. [Características destes dois registos](results/metrics.json)
+
+### Tempo de execução
+
+Com o modelo já carregado, classificar um endereço demorou em média 0,115 ms. Medimos desde a extração das características até à previsão, em três passagens pelos mesmos 1 000 URLs do teste, classificados um de cada vez.
+
+A execução completa de `python -m src.train` demorou cerca de 4,9 s. Esta medição começa na leitura do CSV preparado e inclui a criação das partições, o treino, a avaliação, a figura e o teste de latência. As medições foram feitas em Windows, com Python 3.12.14 e um AMD Ryzen 7 8845HS.
 
 ## Robustez e viés de recolha
 
-A experiência principal aplica o mesmo detetor e o mesmo limiar a endereços com dois ou mais subdomínios. A segunda restringe o próprio teste principal a HTTPS com caminho vazio ou `/`, características comuns a todos os exemplos legítimos. Como este segundo grupo é um subconjunto do primeiro teste, os seus resultados não devem ser somados aos restantes.
+### URLs com dois ou mais subdomínios
+
+Reservámos todos os domínios que tinham pelo menos um endereço com dois ou mais subdomínios. No teste de robustez avaliámos apenas os URLs desses domínios que cumpriam a condição. Usámos o mesmo modelo e o mesmo limiar do teste principal.
+
+O recall passou de 95,52% para 6,88%. Houve 0 falsos alarmes, e 19 260 de 20 684 URLs de phishing passaram sem aviso. Este grupo tem outros domínios e uma proporção diferente de phishing, pelo que a diferença não pode ser atribuída apenas ao número de subdomínios.
 
 | Grupo | Legítimos | Phishing | Phishing detetado | Recall | Falsos alarmes |
 |---|---:|---:|---:|---:|---:|
 | Teste principal | 19 642 | 7 479 | 7 144 | 95,52% | 153 (0,78%) |
 | Dois ou mais subdomínios | 3 884 | 20 684 | 1 424 | 6,88% | 0 (0,00%) |
-| HTTPS e caminho raiz, dentro do teste | 19 642 | 605 | 431 | 71,24% | 153 (0,78%) |
+| HTTPS e caminho vazio ou `/` (parte do teste principal) | 19 642 | 605 | 431 | 71,24% | 153 (0,78%) |
 
-O recall caiu **88,64 pontos percentuais** no teste por subdomínios. O modelo quase nunca emitiu um aviso nesse grupo. A composição dos domínios e a proporção de phishing também mudaram, pelo que a diferença não isola o efeito causal da profundidade do nome.
+### URLs com estrutura semelhante à dos legítimos
 
-No CSV preparado, todos os 134 850 URLs legítimos usam HTTPS e apontam para a raiz. Nos 100 520 URLs de phishing, 48 885 usam HTTPS e 27 284 têm um caminho diferente de vazio ou `/`. O teste não permite estimar os falsos alarmes em páginas legítimas de produtos, notícias ou contas com caminhos internos. O filtro pode aprender particularidades da recolha.
+No PhiUSIIL preparado, os 134 850 URLs legítimos usam HTTPS, têm caminho vazio ou `/` e não têm parâmetros. Isto deixa de fora páginas legítimas com caminhos internos, como uma notícia ou uma página de produto.
+
+Para perceber quanto é que a composição do conjunto afeta a leitura dos resultados, voltámos ao teste principal e mantivemos os URLs HTTPS com caminho vazio ou `/`. O modelo detetou 431 dos 605 endereços de phishing nesse subconjunto (71,24%). Os 19 642 URLs legítimos do teste principal cumprem todos essa condição, por isso os 153 falsos alarmes repetem-se.
 
 ## Conclusão
 
@@ -134,7 +150,8 @@ O script obtém os dados do depósito público. Se o depósito não devolver o C
 
 ## Uso de IA e referências
 
-O Codex auxiliou na seleção e preparação dos dados, implementação da aplicação e das experiências, execução dos testes, análise de resultados e redação desta versão do relatório. A verificação pelos autores deve incluir a reprodução da tabela e a interpretação do teste de robustez.
+Para a realização deste projeto foi utilizado, na sua maioria, o ChatGPT Codex.
+O Codex auxiliou na seleção e preparação dos dados, melhoramento do código da aplicação e das experiências, execução dos testes, análise de resultados e melhoramento de textos no relatório. Nós, os autores, admitimos toda a responsabilidade pelo código e texto entregues neste projeto.
 
 - [Prasad e Chandra, dados e licença](https://data.mendeley.com/datasets/shwpxscxy2/2)
 - [scikit-learn, modelos e métricas](https://scikit-learn.org/stable/)
