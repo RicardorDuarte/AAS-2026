@@ -2,8 +2,8 @@
 
 | Autor | Número de estudante | E-mail institucional |
 |---|---:|---|
-| Ricardo Duarte | 138628 | A preencher |
-| Fábio Oliveira | 138627 | A preencher |
+| Ricardo Duarte | 138628 | ricardorduarte@ua.pt |
+| Fábio Oliveira | 138627 | oliveira.fabio@ua.pt |
 
 Aprendizagem Aplicada à Segurança · Universidade de Aveiro · Projeto 1, tópico 6 · Equipa 138628–138627
 
